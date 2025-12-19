@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tyler Nghiem Portfolio</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Futura+PT:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* --------------------------
+       RESET + BASE
+    ---------------------------*/
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      font-family: 'Futura PT', sans-serif;
+      scroll-behavior: smooth;
+      background: #000;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    h1, h2 { text-transform: uppercase; }
+    img { display: block; }
+
+    /* --------------------------
+       NAVBAR
+    ---------------------------*/
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 25px;
+      z-index: 20;
+      background: rgba(0,0,0,0.25);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    header nav {
+      display: flex;
+      gap: 45px;
+      align-items: center;
+    }
+
+    header nav a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 15px;
+      letter-spacing: 1px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    header nav a:hover {
+      transform: scale(1.2);
+      opacity: 0.85;
+    }
+
+    /* --------------------------
+       SECTIONS (FADE IN)
+    ---------------------------*/
+    .section {
+      min-height: 100vh;
+      padding-top: 100px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* --------------------------
+       HERO (Squarespace style)
+    ---------------------------*/
+    #home {
+      display: flex;
+      width: 100%;
+      padding: 0;
+    }
+
+    .hero-left, .hero-right {
+      flex: 1;
+      min-height: 100vh;
+    }
+
+    .hero-left {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding-left: 60px;
+      text-align: left;
+    }
+
+    .hero-left h1 {
+      font-size: 68px;
+      line-height: 1.05;
+      font-weight: 500;
+      letter-spacing: -1px;
+      animation: heroFade 1.2s ease forwards;
+    }
+
+    @keyframes heroFade {
+      from { opacity: 0; transform: translateY(25px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-right {
+      background-size: cover;
+      background-position: center;
+      background-image: url('./tylerNghiem.png'); /* CHANGE IMAGE IF NEEDED */
+      filter: contrast(1.05) brightness(0.95);
+    }
+
+    /* --------------------------
+       ABOUT
+    ---------------------------*/
+    #about img {
+      width: 75%;
+      max-width: 1100px;
+      border-radius: 12px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* --------------------------
+       PROJECTS
+    ---------------------------*/
+    #projects {
+      flex-direction: column;
+      align-items: center;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    #projects h2 {
+      font-size: 48px;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+    }
+
+    .projects-grid {
+      width: 90%;
+      max-width: 1400px;
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 25px;
+    }
+
+    .project-box {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .project-box:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 35px 70px rgba(0,0,0,0.65);
+    }
+
+    .project-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .4s ease;
+      transform: scale(1.02);
+    }
+
+    .project-box:hover img {
+      transform: scale(1.14);
+    }
+
+    .project-info {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      padding: 15px;
+      font-size: 14px;
+      background: rgba(0,0,0,0.78);
+      opacity: 0;
+      transform: translateY(100%);
+      transition: 0.4s ease;
+      line-height: 1.35;
+    }
+
+    .project-box:hover .project-info {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* --------------------------
+       CONTACT
+    ---------------------------*/
+    #contact {
+      flex-direction: column;
+      text-align: center;
+      gap: 15px;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    #contact h2 {
+      font-size: 48px;
+      letter-spacing: 2px;
+    }
+
+    #contact p {
+      font-size: 16px;
+      opacity: 0.85;
+      letter-spacing: 0.5px;
+    }
+
+    /* --------------------------
+       RESPONSIVE
+    ---------------------------*/
+    @media (max-width: 900px) {
+      #home { flex-direction: column; }
+
+      .hero-left {
+        padding: 40px;
+        text-align: center;
+      }
+
+      .hero-left h1 { font-size: 48px; }
+      .hero-right { min-height: 60vh; }
+
+      header nav { gap: 25px; }
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 18px; }
+
+      header nav a { font-size: 13px; }
+
+      .hero-left h1 { font-size: 38px; }
+
+      .projects-grid { grid-template-columns: 1fr; }
+
+      #projects h2, #contact h2 { font-size: 38px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <header>
+    <nav>
+      <a href="#home">HOME</a>
+      <a href="#about">ABOUT</a>
+      <a href="#projects">PROJECTS</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="section">
+    <div class="hero-left">
+      <h1>Tyler Nghiem<br>Graphic Designer</h1>
+    </div>
+    <div class="hero-right"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <img src="./about me tyler.png" alt="About Tyler">
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section">
+    <h2>Projects</h2>
+
+    <div class="projects-grid">
+      <div class="project-box">
+        <img src="./BRZ.jpg" alt="Typography Project — BRZ">
+        <div class="project-info">Typography Project — custom headline typeface + Subaru BRZ visual.</div>
+      </div>
+
+      <div class="project-box">
+        <img src="./gundam.jpg" alt="Gundam Poster">
+        <div class="project-info">Gundam halftone poster — bold yellow background.</div>
+      </div>
+
+      <div class="project-box">
+        <img src="./jump man.jpg" alt="Adidas OOH">
+        <div class="project-info">Adidas OOH — dynamic jumping figure + custom type.</div>
+      </div>
+
+      <div class="project-box">
+        <img src="./SK8EL poster 2 copy.jpg" alt="SK8EL Poster">
+        <div class="project-info">SK8EL Production Poster — skate movement/energy.</div>
+      </div>
+
+      <div class="project-box">
+        <img src="./S14NISSAN.jpg" alt="Nissan S14 Poster">
+        <div class="project-info">Nissan S14 automotive graphic poster.</div>
+      </div>
+
+      <div class="project-box">
+        <img src="./doberman.jpg" alt="Dobermann Poster">
+        <div class="project-info">Dobermann halftone poster — bold, graphic, vintage style.</div>
+      </div>
+
+      <div class="project-box">
+        <img src="./Mustard suit man.jpg" alt="Grey Poupon Ad">
+        <div class="project-info">Grey Poupon vintage-inspired ad — bold type focus.</div>
+      </div>
+
+      <div class="project-box">
+        <img src="./BLUEONE.png" alt="Lexus IS350 Poster">
+        <div class="project-info">Lexus IS350 street-style automotive poster.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <h2>Contact</h2>
+    <p>Email: tnnxha25@gmail.com</p>
+    <p>Instagram: @tylernghiemdesign</p>
+    <p>LinkedIn: Tyler Nghiem</p>
+  </section>
+
+  <script>
+    /* fade-in scroll animation */
+    const sections = document.querySelectorAll(".section");
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add("visible");
+      });
+    }, { threshold: 0.2 });
+
+    sections.forEach(sec => observer.observe(sec));
+  </script>
+
+</body>
+</html>
